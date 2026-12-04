@@ -2,7 +2,7 @@
 #
 # Line-table debug info keeps file and line numbers in backtraces and drops the
 # variable and type information few of our debugging sessions use. Measured on
-# konvyra-crm (74 crates, Nov 2026): a clean build 22-38% faster, a rebuild after
+# konvyra-backend (74 crates, Nov 2026): a clean build 22-38% faster, a rebuild after
 # a one-crate edit up to 54% faster and target/ 29-64% smaller.
 #
 # Incremental builds stay on (Cargo's default): turning them off made clean
