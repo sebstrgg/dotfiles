@@ -1,0 +1,25 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "id": "fast-checks",
+      "name": "Fast checks",
+      "command": "bash -n install.sh bootstrap.sh scripts/doctor.sh tests/dev-disk-trim.test.sh",
+      "icon": "lint"
+    },
+    {
+      "id": "tests",
+      "name": "Tests",
+      "command": "python3 tests/claude-config.test.py && bash tests/dev-disk-trim.test.sh",
+      "icon": "test"
+    },
+    {
+      "id": "settle-cleanup",
+      "name": "Settle cleanup",
+      "command": "rm -rf .scratch/tmp",
+      "icon": "build",
+      "runOnSettle": true
+    }
+  ]
+}
